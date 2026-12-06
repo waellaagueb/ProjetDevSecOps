@@ -1,4 +1,4 @@
-﻿name: CI/CD - democyber
+﻿name: CI/CD - projetcyber
 
 on:
   push:
@@ -53,18 +53,18 @@ jobs:
       # Test Docker image
       - name: Test Docker image locally
         run: |
-          docker run -d --name democyber-test -p 8080:8080 $DOCKER_IMAGE_NAME
+          docker run -d --name projetcyber-test -p 8080:8080 $DOCKER_IMAGE_NAME
           sleep 10
           curl -f http://localhost:8080 || echo "App not responding"
-          docker stop democyber-test
-          docker rm democyber-test
+          docker stop projetcyber-test
+          docker rm projetcyber-test
           #Tivy scan
       - name: Build Docker image
-        run: docker build -t democyber:latest .
+        run: docker build -t projetcyber:latest .
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-            image-ref: democyber:latest
+            image-ref: projetcyber:latest
             format: 'table'
             exit-code: '1'
             severity: 'CRITICAL,HIGH'
