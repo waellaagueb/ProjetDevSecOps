@@ -91,6 +91,71 @@ jobs:
           #Tivy scan
       - name: Build Docker image
         run: docker build -t projetcyber:latest .
+
+      # OWASP ZAP - DAST
+      - name: Start application for ZAP
+        run: |
+          docker run -d \
+            --name projetcyber-zap-test \
+            -p 8080:8080 \
+            projetcyber:latest
+
+      - name: Wait for application
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8080/actuator/health; then
+              echo "Application is ready"
+              exit 0
+            fi
+            echo "Waiting for application..."
+            sleep 5
+          done
+
+          docker logs projetcyber-zap-test
+          exit 1
+
+      - name: Run OWASP ZAP Baseline Scan
+        run: |
+          set +e
+
+          docker run --rm \
+            --network host \
+            -v "${{ github.workspace }}:/zap/wrk/:rw" \
+            ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py \
+            -t http://127.0.0.1:8080/ \
+            -r zap-report.html \
+            -J zap-report.json \
+            -I
+
+          ZAP_EXIT_CODE=$?
+
+          if [ "$ZAP_EXIT_CODE" -eq 1 ]; then
+            echo "ZAP completed: security findings detected."
+            exit 0
+          elif [ "$ZAP_EXIT_CODE" -ne 0 ]; then
+            echo "ZAP execution error: exit code $ZAP_EXIT_CODE"
+            exit "$ZAP_EXIT_CODE"
+          fi
+
+          echo "ZAP scan completed successfully."
+
+      - name: Upload ZAP Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-security-report
+          path: |
+            zap-report.html
+            zap-report.json
+          if-no-files-found: warn
+
+      - name: Stop application after ZAP
+        if: always()
+        run: |
+          docker stop projetcyber-zap-test || true
+          docker rm projetcyber-zap-test || true
+
       - name: Scan Docker image with Trivy
         uses: aquasecurity/trivy-action@v0.36.0
         with:
