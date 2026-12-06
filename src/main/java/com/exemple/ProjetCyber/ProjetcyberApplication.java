@@ -7,12 +7,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 @SpringBootApplication
 @RestController
-public class DemocyberApplication {
+public class ProjetcyberApplication {
 
     // private static final String GITHUB_TOKEN = "ghp_1234567890abcdef1234567890abcdef1234";
 
     public static void main(String[] args) {
-        SpringApplication.run(DemocyberApplication.class, args);
+        SpringApplication.run(ProjetcyberApplication.class, args);
     }
 
     @GetMapping("/")

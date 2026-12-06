@@ -5,13 +5,13 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>
-    <artifactId>democyber</artifactId>
+    <groupId>com.exemple</groupId>
+    <artifactId>projetcyber</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>democyber</name>
-    <description>Mini Spring Boot Hello App</description>
+    <description>Mini Spring Boot Aslema App</description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
