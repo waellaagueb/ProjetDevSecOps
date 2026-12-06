@@ -26,12 +26,12 @@ jobs:
           distribution: 'temurin'
       # Gitleaks scan (before compilation)
       - name: Run Gitleaks
-        uses: gitleaks/gitleaks-action@v3
+        uses: gitleaks/gitleaks-action@v4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # Upload the Gitleaks report
       - name: Upload Gitleaks report
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v6
         with:
             name: gitleaks-report
             path: results.sarif
