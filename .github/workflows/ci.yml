@@ -26,7 +26,7 @@ jobs:
           distribution: 'temurin'
       # Gitleaks scan (before compilation)
       - name: Run Gitleaks
-        uses: gitleaks/gitleaks-action@v4
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # Upload the Gitleaks report
