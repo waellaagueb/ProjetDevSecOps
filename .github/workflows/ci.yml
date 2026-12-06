@@ -1,4 +1,4 @@
-﻿name: CI/CD - projetcyber
+﻿name: CI/CD - Projetcyber
 
 on:
   push:
