@@ -93,6 +93,8 @@ jobs:
         run: docker build -t projetcyber:latest .
 
       # OWASP ZAP - DAST
+            # OWASP ZAP - DAST
+
       - name: Start application for ZAP
         run: |
           docker run -d \
